@@ -1,0 +1,20 @@
+def podzielWyrazenie(wyrazenie):
+    tokeny = []
+
+    i = 0
+    if not wyrazenie.strip():
+        raise ValueError("Wyrażenie nie może być puste!")
+    while i < len(wyrazenie):
+        znak = wyrazenie[i]
+
+        if znak.isspace():
+            i += 1
+
+        elif znak in "0123456789":
+            liczba = ""
+            while i < len(wyrazenie) and (wyrazenie[i].isdigit() or wyrazenie[i] == "."):
+                liczba += wyrazenie[i]
+                i += 1
+            tokeny.append(float(liczba)) 
+
+    return tokeny
