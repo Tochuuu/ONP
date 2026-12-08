@@ -12,9 +12,13 @@ def podzielWyrazenie(wyrazenie):
 
         elif znak in "0123456789":
             liczba = ""
-            while i < len(wyrazenie) and (wyrazenie[i].isdigit() or wyrazenie[i] == "."):
+            while i < len(wyrazenie) and (wyrazenie[i] in "0123456789" or wyrazenie[i] == "."):
                 liczba += wyrazenie[i]
                 i += 1
+
+                if liczba == "." or liczba.count(".") > 1:
+                    raise ValueError("Niepoprawna liczba.")
+            
             tokeny.append(float(liczba)) 
 
     return tokeny
