@@ -127,12 +127,16 @@ def obliczONP(onp):
         raise ValueError("Niepoprawne wyrażenie!")
     return stos[0]
 
-wyrazenie = input("Podaj wyrażenie: ")
-try:
-    tokeny = podzielWyrazenie(wyrazenie)
-    onp = zamienNaONP(tokeny)
-    print("Tokeny:", tokeny)
-    print("ONP:", " ".join(onp))
-    print("Wynik:", wynik)
-except ValueError as blad:
-    print("BŁĄD:", blad)
+def main():
+    wyrazenie = input("Podaj wyrażenie: ")
+    try:
+        tokeny = podzielWyrazenie(wyrazenie)
+        onp = zamienNaONP(tokeny)
+        wynik = obliczONP(onp)
+        print("Tokeny:", tokeny)
+        print("ONP:", " ".join(onp))
+        print("Wynik:", wynik)
+    except ValueError as blad:
+        print("BŁĄD:", blad)
+
+main()
