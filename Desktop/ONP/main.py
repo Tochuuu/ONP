@@ -74,17 +74,21 @@ def zamienNaONP(tokeny):
             oczekujeLiczby = False
 
         elif token in "+-*/":
-            if not oczekujeLiczby:
+            if oczekujeLiczby:
+                if token == "-":
+                    stos.append("neg")
+                else:
+                    raise ValueError("Niepoprawne użycie operatora!")
+            else:
                 while (
                     stos
                     and stos[-1] != "("
                     and priorytet[stos[-1]] >= priorytet[token]
                 ):
                     onp.append(stos.pop())
+
                 stos.append(token)
                 oczekujeLiczby = True
-            else:
-                raise ValueError("Niepoprawne użycie operatora!")
         i += 1
     if oczekujeLiczby:
         raise ValueError("Niepoprawne wyrażenie!")
@@ -97,7 +101,30 @@ def zamienNaONP(tokeny):
 def obliczONP(onp):
     stos = []
     for token in onp:
-        #
+        if token not in ["+", "-", "*", "/", "neg"]:
+            stos.append(float(token))
+        elif token == "neg":
+            if len(stos) < 1:
+                raise ValueError("Niepoprawne wyrażenie!")
+            stos.append(-stos.pop())
+        elif token in ["+", "-", "*", "/"]:
+            if len(stos) < 2:
+                raise ValueError("Niepoprawne wyrażenie!")
+            b = stos.pop()
+            a = stos.pop()
+            if token == "+":
+                wynik = a + b
+            elif token == "-":
+                wynik = a - b
+            elif token == "*":
+                wynik = a * b
+            elif token == "/":
+                if b == 0:
+                    raise ValueError("Dzielenie przez zero!")
+                wynik = a / b
+            stos.append(wynik)
+    if len(stos) != 1:
+        raise ValueError("Niepoprawne wyrażenie!")
     return stos[0]
 
 wyrazenie = input("Podaj wyrażenie: ")
@@ -106,5 +133,6 @@ try:
     onp = zamienNaONP(tokeny)
     print("Tokeny:", tokeny)
     print("ONP:", " ".join(onp))
+    print("Wynik:", wynik)
 except ValueError as blad:
     print("BŁĄD:", blad)
