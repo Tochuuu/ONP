@@ -94,6 +94,12 @@ def zamienNaONP(tokeny):
         onp.append(stos.pop())
     return onp
 
+def obliczONP(onp):
+    stos = []
+    for token in onp:
+        #
+    return stos[0]
+
 wyrazenie = input("Podaj wyrażenie: ")
 try:
     tokeny = podzielWyrazenie(wyrazenie)
